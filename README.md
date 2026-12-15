@@ -17,14 +17,15 @@ Python 3.11, TensorFlow 2.20, Keras 3).
 ## Contents
 | Folder | Contents |
 |---|---|
-| `notebooks/LCZ_experiments.ipynb` | Self-contained notebook (model, training, evaluation, figures). By default it reproduces every table and figure of the report from `results/runs_neuron`. It can also retrain every setting (e.g., on Google Colab). |
+| `notebooks/LCZ_experiments_v2.ipynb` | **Submitted notebook.** Runs anywhere with *Run all* (numpy, pandas, matplotlib; no GPU or raw data): it downloads `results/runs_neuron.zip` and reproduces every table and figure of the report, Figures 1-2 included. Outputs are saved in the file. Training code is included and runs with `RUN_TRAINING = True`. |
+| `notebooks/LCZ_experiments.ipynb` | Earlier version (needs the data folder on Google Drive). |
 | `notebooks/LCZ_neuron_code.ipynb` | All scripts below collected in one notebook, in the order they were run. |
 | `code/`, `jobs/` | Preprocessing, model (`lcz_model.py`), training (`train_lcz.py`), evaluation, and SLURM job scripts used on Neuron. |
 | `lcz_generator/`, `gee/` | Experiment 1 new-city data: LCZ Generator labels to 320 m patches, Sentinel-2 (Sep–Nov 2017) from Google Earth Engine. |
 | `gee/night/` | Experiment 3 night-time LST channel from ECOSTRESS ECO_L2T_LSTE v002. |
 | `bnmeasure/` | Experiment 2 per-layer activation slope and weight-gradient measurements. |
 | `figscripts/`, `figures/` | Scripts for the report figures and the figures themselves. |
-| `results/runs_neuron/` | Saved results of the Neuron runs: predicted classes and metrics of every run, Experiment 1 new-city predictions, Experiment 2 measurements (see its README). |
+| `results/runs_neuron/` | Saved results of the Neuron runs: predicted classes and metrics of every run, Experiment 1 new-city predictions, Experiment 2 measurements, test and new-city labels, and Nairobi patches for Figure 1 (see its README). `results/runs_neuron.zip` is the same folder zipped. |
 
 Comments in some scripts are in Korean, and absolute paths (e.g., `/scratch/...` on Neuron) must be changed to your own folders.
 The Google Earth Engine project name was replaced with `YOUR_GEE_PROJECT`. ECOSTRESS downloads need a NASA Earthdata login in `~/.netrc`.
